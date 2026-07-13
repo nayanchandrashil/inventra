@@ -6,11 +6,19 @@ import supplierRoutes from "./src/routes/supplier_routes.js";
 import productRoutes from "./src/routes/product_routes.js";
 import salesRoutes from "./src/routes/sales_routes.js";
 import analyticRoutes from "./src/routes/analytic_routes.js";
+import authRoutes from "./src/routes/auth_route.js";
 
 const app = express();
 
-app.use(cors());
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  }),
+);
+
 app.use(express.json());
+app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/staff", staffRoutes);
 app.use("/api/v1/categories", categoryRoutes);
 app.use("/api/v1/suppliers", supplierRoutes);
