@@ -1,4 +1,4 @@
-import api from "../lib/axios";
+import api from "@/lib/axios";
 import type { StaffRole, StaffStatus } from "../enum/StaffStatus";
 
 export interface ApiResponse<T> {
@@ -36,7 +36,7 @@ const handleApiError = (error: any, defaultMessage: string): never => {
 
 export async function LoginCashier(firebaseToken: string): Promise<LoginResponseData> {
   try {
-    const res = await api.post<ApiResponse<LoginResponseData>>("/login", { token: firebaseToken });
+    const res = await api.post<ApiResponse<LoginResponseData>>("/auth/login", { token: firebaseToken });
     return res.data.data;
   } catch (error: any) {
     handleApiError(error, "Cashier login failed");
@@ -46,7 +46,7 @@ export async function LoginCashier(firebaseToken: string): Promise<LoginResponse
 
 export async function LoginAdmin(firebaseToken: string): Promise<LoginResponseData> {
   try {
-    const res = await api.post<ApiResponse<LoginResponseData>>("/admin/login", { token: firebaseToken });
+    const res = await api.post<ApiResponse<LoginResponseData>>("/auth/admin/login", { token: firebaseToken });
     return res.data.data;
   } catch (error: any) {
     handleApiError(error, "Admin login failed");
@@ -56,7 +56,7 @@ export async function LoginAdmin(firebaseToken: string): Promise<LoginResponseDa
 
 export async function LogoutCashier(): Promise<{ success: boolean; message: string }> {
   try {
-    const res = await api.post<ApiResponse<{ success: boolean; message: string }>>("/logout");
+    const res = await api.post<ApiResponse<{ success: boolean; message: string }>>("/auth/logout");
     return res.data.data;
   } catch (error: any) {
     handleApiError(error, "Cashier logout failed");
@@ -66,14 +66,13 @@ export async function LogoutCashier(): Promise<{ success: boolean; message: stri
 
 export async function LogoutAdmin(): Promise<{ success: boolean; message: string }> {
   try {
-    const res = await api.post<ApiResponse<{ success: boolean; message: string }>>("/admin/logout");
+    const res = await api.post<ApiResponse<{ success: boolean; message: string }>>("/auth/admin/logout");
     return res.data.data;
   } catch (error: any) {
     handleApiError(error, "Admin logout failed");
     throw error;
   }
 }
-
 export async function VerifyAuthSession(): Promise<Staff> {
   try {
     const res = await api.get<ApiResponse<Staff>>("/auth/verify");
